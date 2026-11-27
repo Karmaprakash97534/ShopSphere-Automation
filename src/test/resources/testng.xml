@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="ShopSphere Test Suite" verbose="1" parallel="false">
+
+    <test name="ShopSphere Automation Tests">
+        <classes>
+            <class name="com.shopsphere.smoke.FrameworkSmokeTest"/>
+            <class name="com.shopsphere.tests.ui.LoginTest"/>
+            <class name="com.shopsphere.cucumber.runner.RunCucumberTest"/>
+        </classes>
+    </test>
+
+</suite>

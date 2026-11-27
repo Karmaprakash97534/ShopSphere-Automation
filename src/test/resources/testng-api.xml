@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="ShopSphere API Suite" verbose="1" parallel="false">
+  <test name="REST Assured API examples"><classes><class name="com.shopsphere.tests.api.UsersApiTest"/></classes></test>
+</suite>

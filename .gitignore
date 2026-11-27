@@ -1,0 +1,23 @@
+target/
+logs/*.log
+allure-results/
+allure-report/
+screenshots/
+*.class
+.project
+.classpath
+.settings/
+.idea/
+.vscode/
+.env
+
+.allure/
+test-output/
+target/screenshots/
+# Extra QA tools outputs
+target/jmeter-results.jtl
+tools/zap/zap-report.html
+tools/zap/zap-report.json
+.env
+.env.*
+!.env.example
