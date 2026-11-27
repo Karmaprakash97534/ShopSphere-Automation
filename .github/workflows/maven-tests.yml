@@ -32,7 +32,7 @@ jobs:
           java -version
           mvn -version
 
-                 - name: Run Selenium and TestNG suite
+      - name: Run Selenium and TestNG suite
         env:
           SHOPSPHERE_HEADLESS: 'true'
         run: |
