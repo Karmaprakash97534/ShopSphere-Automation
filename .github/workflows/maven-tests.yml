@@ -47,6 +47,7 @@ jobs:
             fi
           done
           exit 1
+                 target/site/allure-maven-plugin/
 
       - name: Upload test evidence
         if: always()
