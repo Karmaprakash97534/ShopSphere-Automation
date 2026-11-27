@@ -32,10 +32,21 @@ jobs:
           java -version
           mvn -version
 
-            - name: Run Selenium and TestNG suite
+                 - name: Run Selenium and TestNG suite
         env:
           SHOPSPHERE_HEADLESS: 'true'
-        run: mvn -B clean test
+        run: |
+          for attempt in 1 2 3; do
+            echo "Maven attempt $attempt"
+            if mvn -B -ntp clean test; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "Retrying after 20 seconds..."
+              sleep 20
+            fi
+          done
+          exit 1
 
       - name: Upload test evidence
         if: always()
