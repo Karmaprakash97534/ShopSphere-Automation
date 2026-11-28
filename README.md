@@ -1,12 +1,12 @@
 # ShopSphere Enterprise Automation Framework
 
-An Eclipse-ready Maven starter framework for learning and demonstrating layered QA automation. It includes Selenium UI automation (Page Object Model), TestNG, REST Assured, JDBC/MySQL connectivity, Log4j2 logging, Allure integration, and a Jenkins pipeline template.
+An Eclipse-ready Maven-based QA automation portfolio framework. It includes Selenium UI automation using the Page Object Model (POM), TestNG, Cucumber BDD, REST Assured examples, optional JDBC/MySQL connectivity, Log4j2 logging, Allure reporting, GitHub Actions CI, and a Jenkins pipeline template.
 
-> **Important:** This is a starter framework, not a fully tested production application. The default UI/Cucumber examples use a public demo site and therefore need internet access; API and database examples are opt-in. Run against an authorized test environment and validate the target before relying on results. Never put real credentials or production data in this repository.
+> **Important:** This is a learning and portfolio framework, not a production application. The UI/Cucumber examples use a public demo site and need internet access; API and database examples are optional and may depend on external services or local setup. A local run on November 27, 2026 completed with 9 tests passed and 0 failures. Re-run tests in your own environment before relying on results. Never commit real credentials or production data.
 
 ## Requirements
 - Windows 10/11
-- JDK 17 (not only a JRE)
+- JDK 17 or newer (not only a JRE; the project compiles for Java release 17)
 - Eclipse IDE with Maven support (m2e)
 - Internet connection for the first Maven dependency download
 - Chrome browser for the sample UI test
@@ -18,7 +18,7 @@ An Eclipse-ready Maven starter framework for learning and demonstrating layered 
 4. Browse to the extracted `ShopSphere-Automation` folder.
 5. Select the detected `pom.xml`, then **Finish**.
 6. Right-click the project → **Maven → Update Project** → select **Force Update** only if dependencies are not resolving.
-7. Set Eclipse JRE: **Window → Preferences → Java → Installed JREs** and select a JDK 17 installation.
+7. Set Eclipse JRE: **Window → Preferences → Java → Installed JREs** and select a JDK 17 or newer installation.
 
 ## Verify the starter project
 Open Command Prompt in the project folder and run:
@@ -74,12 +74,12 @@ No database is created automatically. Create a local test database and schema be
 
 ## Reports and logs
 - TestNG results: `target/surefire-reports/`
-- Allure raw results: `target/allure-results/`
+- Allure raw results: `target/allure-results/` (generated after test execution)
 - Logs: `logs/shopsphere.log`
 
-Allure CLI is optional and must be installed separately to generate an HTML report (the Maven plugin is also configured):
+Generate and open the Allure HTML report with the Maven plugin (a separately installed `allure` command is not required):
 ```bat
-allure serve target/allure-results
+mvn io.qameta.allure:allure-maven:3.1.0:serve
 ```
 
 ## Git
@@ -112,12 +112,12 @@ src/test/resources/
 ```
 
 ## Next development stages
-1. Confirm local Java/Maven/Eclipse setup.
-2. Connect a stable test application and implement registration/login.
-3. Add cart and checkout page objects and test data.
-4. Add API and database assertions against a controlled test environment.
-5. Add manual test cases, bug templates, Cucumber, performance and security test plans.
-6. Add CI execution and publish reports.
+1. Keep the README, architecture notes and test evidence aligned with the current code.
+2. Expand API tests against a controlled test API.
+3. Add database assertions after configuring a local test database.
+4. Add cross-browser and parallel execution where the test environment supports it.
+5. Expand manual test cases and performance/security test plans for authorized environments.
+6. Review GitHub Actions runs and publish current test reports as workflow artifacts.
 
 A test framework cannot be honestly guaranteed “bug-free”; run the checks in your own environment and investigate every failure.
 ## Failure screenshots in Allure
@@ -132,7 +132,7 @@ This enhanced ZIP includes starter assets for Cucumber, Playwright, Postman/Newm
 ### Quick start (Windows PowerShell)
 ```powershell
 mvn clean test
-mvn io.qameta.allure:allure-maven:2.15.0:serve
+mvn io.qameta.allure:allure-maven:3.1.0:serve
 # Cucumber only
 mvn -Dtestng.suite=src/test/resources/testng-cucumber.xml test
 # Optional JDBC test (set SHOPSPHERE_DB_URL / USER / PASSWORD first)
@@ -238,11 +238,26 @@ then use the remote URL above. Stop it with `docker compose down`.
 - Failure screenshots: `target/screenshots/`
 - Application logs: `logs/`
 
-Generate an Allure report when the Allure command-line tool is installed:
+Generate and open the Allure report using the Maven plugin (no separately installed Allure CLI is required):
 
 ```powershell
-allure serve target/allure-results
+mvn io.qameta.allure:allure-maven:3.1.0:serve
 ```
+
+### Latest verified local test execution
+
+On November 27, 2026, the complete Maven test run reported:
+
+| Metric | Result |
+|---|---:|
+| Tests run | 9 |
+| Passed | 9 |
+| Failures | 0 |
+| Errors | 0 |
+| Skipped | 0 |
+| Build status | BUILD SUCCESS |
+
+This is a recorded local result, not a guarantee that every future run or environment will produce the same outcome.
 
 ### Portfolio presentation checklist
 
@@ -253,5 +268,4 @@ allure serve target/allure-results
 5. Keep API keys, database passwords and cloud-testing credentials in environment variables or CI secrets. Never commit secrets.
 6. Describe which scenarios you personally implemented and can explain in an interview.
 
-**Important:** The project is supplied as a starter portfolio framework. Browser, network, external API,
-database and CI behavior must be verified in your environment; no test result is guaranteed by the ZIP alone.
+**Important:** Browser, network, external API, database and CI behavior must be verified in your environment. The 9/9 result above records one successful local execution; it does not guarantee future runs or external-service availability.
