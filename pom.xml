@@ -95,10 +95,10 @@
                     <release>17</release>
                 </configuration>
             </plugin>
-            <plugin>
+          <plugin>
     <groupId>io.qameta.allure</groupId>
     <artifactId>allure-maven</artifactId>
-    <version>2.15.0</version>
+    <version>3.1.0</version>
 </plugin>
             
 

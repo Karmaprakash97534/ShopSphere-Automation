@@ -2,6 +2,7 @@
 package com.shopsphere.pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class InventoryPage extends BasePage {
 
@@ -20,21 +21,57 @@ public class InventoryPage extends BasePage {
     private static final By CART_ICON =
             By.className("shopping_cart_link");
 
-    public InventoryPage openMenu() {
-        click(MENU_BUTTON);
-        return this;
-    }
+    private static final By LOGIN_BUTTON =
+            By.id("login-button");
 
-    public LoginPage clickLogout() {
-        click(LOGOUT_BUTTON);
 
+public InventoryPage openMenu() {
+
+    // Check whether menu is already open
+    boolean menuAlreadyOpen = driver.findElements(LOGOUT_BUTTON)
+            .stream()
+            .anyMatch(element -> element.isDisplayed());
+
+    // Click menu button only when menu is closed
+    if (!menuAlreadyOpen) {
         wait.until(
             org.openqa.selenium.support.ui.ExpectedConditions
-                .visibilityOfElementLocated(By.id("login-button"))
+                .elementToBeClickable(MENU_BUTTON)
         );
 
-        return new LoginPage();
+        click(MENU_BUTTON);
     }
+
+    wait.until(
+        org.openqa.selenium.support.ui.ExpectedConditions
+            .visibilityOfElementLocated(LOGOUT_BUTTON)
+    );
+
+    return this;
+}
+
+public LoginPage clickLogout() {
+
+    // Open menu only if it is not already open
+    openMenu();
+
+    wait.until(
+        org.openqa.selenium.support.ui.ExpectedConditions
+            .elementToBeClickable(LOGOUT_BUTTON)
+    );
+
+    click(LOGOUT_BUTTON);
+
+    wait.until(
+        org.openqa.selenium.support.ui.ExpectedConditions
+            .visibilityOfElementLocated(
+                By.id("login-button")
+            )
+    );
+
+    return new LoginPage();
+}
+
 
     public InventoryPage addBackpackToCart() {
         click(ADD_BACKPACK);
@@ -46,14 +83,12 @@ public class InventoryPage extends BasePage {
     }
 
     public CartPage openCart() {
-
         click(CART_ICON);
 
         wait.until(
-            org.openqa.selenium.support.ui.ExpectedConditions
-                .visibilityOfElementLocated(
-                    By.className("cart_list")
-                )
+            ExpectedConditions.visibilityOfElementLocated(
+                By.className("cart_list")
+            )
         );
 
         return new CartPage();

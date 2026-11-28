@@ -116,7 +116,7 @@ public class LoginTest {
 
         InventoryPage inventoryPage = new InventoryPage();
 
-        inventoryPage.openMenu();
+        
         LoginPage loggedOutPage = inventoryPage.clickLogout();
 
         Assert.assertTrue(
