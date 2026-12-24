@@ -154,5 +154,5 @@ A documented regression matrix covers login, product inventory, cart, checkout, 
 ## 👨‍💻 Author
 
 **Prakash Vishwakarma**  
-[GitHub](https://github.com/Karmaprakash97534) · [LinkedIn](https://www.linkedin.com/in/prakash-vishwakarma-b01a891a0) · [QA Portfolio](https://karmaprakash97534.github.io/prakash-qa-portfolio/)
+[GitHub](https://github.com/Karmaprakash97534) · [LinkedIn](https://www.linkedin.com/in/karma-prakash-a8b50b2a4/) · [QA Portfolio](https://karmaprakash97534.github.io/prakash-qa-portfolio/)
 
