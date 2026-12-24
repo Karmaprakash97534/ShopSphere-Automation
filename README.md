@@ -103,18 +103,21 @@ Update `src/test/resources/config.properties` for browser, base URL, headless mo
 
 Never commit passwords, tokens, customer data, or production credentials. Use only systems you own or are authorized to test.
 
-## 🤖 AI-Assisted QA Test Case Generator
+## 🤖 AI-Assisted QA Toolkit
 
-A review-first Python utility is available at `tools/ai-test-assistant/`. It converts a written requirement into structured positive, negative, boundary, and relevant security test ideas, including priorities, preconditions, steps, expected results, and assumptions. It supports local Ollama by default through an OpenAI-compatible API; no Python packages are required.
+The `tools/ai-test-assistant/` folder contains two review-first utilities:
 
-Run from the repository root:
+- **Test case generator:** turns a written requirement into structured positive, negative, boundary, and security test ideas.
+- **Playwright failure analyzer:** reads a Playwright JSON report, extracts failed/timed-out/interrupted results, and can request debugging hypotheses from local Ollama.
+
+Example:
 
 ```bash
-python tools/ai-test-assistant/generate_test_cases.py --requirement "A registered customer can log in with an email and password."
-python -m unittest discover -s tools/ai-test-assistant -p "test_*.py" -v
+npx playwright test --reporter=json > playwright-report.json
+python tools/ai-test-assistant/analyze_playwright_failures.py --report playwright-report.json
 ```
 
-See [AI assistant setup and configuration](tools/ai-test-assistant/README.md). AI output is a draft: review all cases before execution. The utility does not execute tests or access application credentials.
+Use `--no-ai` to create a deterministic failure summary without contacting an AI endpoint. These tools do not execute or repair tests. Review AI suggestions and verify them with traces, logs, and reruns. See [AI assistant documentation](tools/ai-test-assistant/README.md).
 
 ## 📌 Next Improvements
 
