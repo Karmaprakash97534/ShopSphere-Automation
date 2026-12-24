@@ -1,0 +1,43 @@
+<div class="announcement">A little something extra: free delivery on orders over ₹1,999</div>
+<header class="header">
+  <a class="brand" href="#"><span class="mark">S</span> shopsphere<span class="dot">.</span></a>
+  <nav><a href="#collection">Shop</a><a href="#about">Our story</a></nav>
+  <a class="bag" href="#bag">Bag <b>{{ cart.length }}</b></a>
+</header>
+<main>
+  <section class="hero" id="about">
+    <div><p class="eyebrow">THE EVERYDAY EDIT · 2026</p><h1>Good things.<br><em>Better living.</em></h1>
+      <p class="intro">Thoughtful finds for your everyday rituals. Discover useful design, lovely details and little upgrades that make a difference.</p>
+      <a class="cta" href="#collection">Explore the collection <span>↗</span></a>
+      <p class="trust">★★★★★ &nbsp; Loved by everyday explorers</p>
+    </div>
+    <div class="hero-art"><div class="sun"></div><div class="hero-product">S<sup>®</sup></div><div class="art-label">LESS, BUT LOVELIER.</div></div>
+  </section>
+  <section class="collection" id="collection">
+    <div class="section-head"><div><p class="eyebrow">A GOOD PLACE TO START</p><h2>Find your <em>favourite.</em></h2></div>
+      <input aria-label="Search products" placeholder="Search the edit" [(ngModel)]="searchTerm" />
+    </div>
+    <div class="filters">
+      <button *ngFor="let item of categories" [class.active]="selectedCategory === item" (click)="selectedCategory = item">{{ item }}</button>
+      <span>{{ filteredProducts.length }} pieces</span>
+    </div>
+    <div class="grid">
+      <article class="product" *ngFor="let product of filteredProducts">
+        <div class="product-art" [ngClass]="product.tone"><span class="emoji">{{ product.icon }}</span><small>0{{ product.id }}</small></div>
+        <div class="product-info"><div><h3>{{ product.name }}</h3><p>{{ product.category }} · <b>★ {{ product.rating }}</b></p></div><strong>{{ formatPrice(product.price) }}</strong></div>
+        <button class="add" (click)="addToCart(product)">Add to bag <span>＋</span></button>
+      </article>
+      <p class="empty" *ngIf="filteredProducts.length === 0">No matches yet. Try another search or category.</p>
+    </div>
+  </section>
+  <section class="bag-section" id="bag">
+    <div><p class="eyebrow">YOUR PICKS</p><h2>Your shopping <em>bag.</em></h2></div>
+    <div class="bag-detail" *ngIf="cart.length; else emptyBag">
+      <p *ngFor="let item of cart">{{ item.icon }} {{ item.name }} <strong>{{ formatPrice(item.price) }}</strong></p>
+      <hr><p class="total">Subtotal <strong>{{ formatPrice(cartTotal) }}</strong></p>
+      <small>Demo only — checkout and payment are not connected.</small>
+    </div>
+    <ng-template #emptyBag><p class="empty-bag">Your bag is taking a little break. Add something you love.</p></ng-template>
+  </section>
+</main>
+<footer><a class="brand footer-brand" href="#"><span class="mark">S</span> shopsphere<span class="dot">.</span></a><span>Angular portfolio demo by Prakash Vishwakarma.</span><span>© 2026 ShopSphere</span></footer>
