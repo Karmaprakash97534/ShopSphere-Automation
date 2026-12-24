@@ -37,7 +37,9 @@ class AnalyzePlaywrightFailuresTests(unittest.TestCase):
 
     def test_prompt_and_report_include_failure_evidence(self):
         failures = extract_failures(self.report)
-        self.assertIn("Expected 200", build_prompt(failures))
+        prompt = build_prompt(failures)
+        self.assertIn("Expected 200", prompt)
+        self.assertIn("untrusted test output", prompt)
         output = render_report(failures, "Check the API response and server logs.")
         self.assertIn("Playwright Failure Analysis", output)
         self.assertIn("Check the API response", output)
