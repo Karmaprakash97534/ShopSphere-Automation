@@ -80,6 +80,15 @@ src/
     └── resources/    # TestNG suites and configuration
 ```
 
+## 🖥️ React & Angular Storefront Demos
+
+Two responsive frontend portfolio demos are included separately from the Java QA automation framework:
+
+- **React + Vite:** [React storefront](frontend/react-storefront/README.md) — product search, category filters, interactive bag, INR pricing, and responsive layout.
+- **Angular:** [Angular storefront](frontend/angular-storefront/README.md) — standalone component, typed product model, search, category filters, and interactive bag.
+
+Both use sample product data. Backend integration, authentication, checkout, and payments are not connected. Run each frontend independently using the instructions in its folder. These demos are suitable for frontend practice and Playwright UI test scenarios; build and browser tests should be run before presenting them as verified.
+
 ## 🔍 What this project demonstrates
 
 | QA skill | Evidence in project |
