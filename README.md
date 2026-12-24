@@ -93,6 +93,13 @@ Both use sample product data. Backend integration, authentication, checkout, and
 
 Playwright regression tests for both storefront demos cover initial rendering, product search, category filters, shopping-bag interactions, price display, and mobile viewport smoke checks. See [Frontend Playwright Tests](frontend/e2e/README.md). GitHub Actions runs these tests and uploads the HTML report as an artifact.
 
+
+### Latest CI Test Report · Showcase
+
+![ShopSphere CI test report](docs/images/showcase2-ci-report.svg)
+
+Latest verified GitHub Actions run: **React build passed · Angular build passed · Playwright 8/8 passed · Selenium/TestNG Maven workflow passed**. [View workflow run and uploaded Playwright evidence](https://github.com/Karmaprakash97534/ShopSphere-Automation/actions/runs/51644987944). This graphic summarizes that specific CI run; it is not a claim that every possible application defect has been eliminated.
+
 ## 🔍 What this project demonstrates
 
 | QA skill | Evidence in project |
