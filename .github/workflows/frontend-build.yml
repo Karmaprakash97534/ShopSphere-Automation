@@ -4,13 +4,11 @@ on:
   push:
     branches: [main]
     paths:
-      - "frontend/react-storefront/**"
-      - "frontend/angular-storefront/**"
+      - "frontend/**"
       - ".github/workflows/frontend-build.yml"
   pull_request:
     paths:
-      - "frontend/react-storefront/**"
-      - "frontend/angular-storefront/**"
+      - "frontend/**"
       - ".github/workflows/frontend-build.yml"
   workflow_dispatch:
 
@@ -40,3 +38,40 @@ jobs:
         run: npm install
       - name: Build production bundle
         run: npm run build
+
+  playwright:
+    name: Playwright UI regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install React dependencies
+        working-directory: frontend/react-storefront
+        run: npm install
+      - name: Install Angular dependencies
+        working-directory: frontend/angular-storefront
+        run: npm install
+      - name: Install Playwright dependencies
+        working-directory: frontend/e2e
+        run: npm install
+      - name: Install Chromium and OS dependencies
+        working-directory: frontend/e2e
+        run: npx playwright install --with-deps chromium
+      - name: Run React and Angular browser tests
+        working-directory: frontend/e2e
+        run: npm test
+      - name: Upload Playwright evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-playwright-evidence
+          path: |
+            frontend/e2e/playwright-report/
+            frontend/e2e/test-results/
+          if-no-files-found: ignore
+          retention-days: 14
