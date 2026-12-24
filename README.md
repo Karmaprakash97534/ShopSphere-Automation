@@ -80,6 +80,26 @@ src/
     └── resources/    # TestNG suites and configuration
 ```
 
+## 🖥️ React & Angular Storefront Demos
+
+Two responsive frontend portfolio demos are included separately from the Java QA automation framework:
+
+- **React + Vite:** [React storefront](frontend/react-storefront/README.md) — product search, category filters, interactive bag, INR pricing, and responsive layout.
+- **Angular:** [Angular storefront](frontend/angular-storefront/README.md) — standalone component, typed product model, search, category filters, and interactive bag.
+
+Both use sample product data. Backend integration, authentication, checkout, and payments are not connected. Run each frontend independently using the instructions in its folder. These demos are suitable for frontend practice and Playwright UI test scenarios; build and browser tests should be run before presenting them as verified.
+
+### Frontend E2E Testing
+
+Playwright regression tests for both storefront demos cover initial rendering, product search, category filters, shopping-bag interactions, price display, and mobile viewport smoke checks. See [Frontend Playwright Tests](frontend/e2e/README.md). GitHub Actions runs these tests and uploads the HTML report as an artifact.
+
+
+### Latest CI Test Report · Showcase
+
+![ShopSphere CI test report](docs/images/showcase2-ci-report.svg)
+
+Latest verified GitHub Actions run: **React build passed · Angular build passed · Playwright 8/8 passed · Selenium/TestNG Maven workflow passed**. [View workflow run and uploaded Playwright evidence](https://github.com/Karmaprakash97534/ShopSphere-Automation/actions/runs/51644987944). This graphic summarizes that specific CI run; it is not a claim that every possible application defect has been eliminated.
+
 ## 🔍 What this project demonstrates
 
 | QA skill | Evidence in project |
@@ -134,5 +154,5 @@ A documented regression matrix covers login, product inventory, cart, checkout, 
 ## 👨‍💻 Author
 
 **Prakash Vishwakarma**  
-[GitHub](https://github.com/Karmaprakash97534) · [LinkedIn](https://www.linkedin.com/in/prakash-vishwakarma-b01a891a0) · [QA Portfolio](https://karmaprakash97534.github.io/prakash-qa-portfolio/)
+[GitHub](https://github.com/Karmaprakash97534) · [LinkedIn](https://www.linkedin.com/in/karma-prakash-a8b50b2a4/) · [QA Portfolio](https://karmaprakash97534.github.io/prakash-qa-portfolio/)
 

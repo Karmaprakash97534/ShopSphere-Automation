@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+<title id="title">ShopSphere QA automation CI report</title>
+<desc id="desc">GitHub Actions report summary: React build passed, Angular build passed, eight of eight Playwright browser tests passed, and Java Selenium TestNG Maven suite passed.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101827"/><stop offset="1" stop-color="#172b3b"/></linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#39c6a5"/><stop offset="1" stop-color="#63d6b7"/></linearGradient>
+</defs>
+<rect width="1200" height="720" rx="28" fill="url(#bg)"/>
+<circle cx="1080" cy="95" r="130" fill="#24485a" opacity=".28"/><circle cx="70" cy="670" r="180" fill="#24485a" opacity=".22"/>
+<text x="72" y="92" fill="#f5f8fc" font-family="Arial,sans-serif" font-size="38" font-weight="700">ShopSphere · QA Automation Report</text>
+<text x="74" y="135" fill="#a9bdcc" font-family="Arial,sans-serif" font-size="19">GitHub Actions · React + Angular + Selenium / TestNG</text>
+<rect x="72" y="174" width="1056" height="2" fill="#355064"/>
+<rect x="72" y="208" width="1056" height="168" rx="20" fill="#18394a" stroke="#2d6870"/>
+<text x="110" y="260" fill="#b6cbd5" font-family="Arial,sans-serif" font-size="20" font-weight="600">PLAYWRIGHT BROWSER REGRESSION</text>
+<text x="110" y="337" fill="#ffffff" font-family="Arial,sans-serif" font-size="66" font-weight="700">8 / 8</text>
+<text x="360" y="329" fill="#63d6b7" font-family="Arial,sans-serif" font-size="28" font-weight="700">ALL TESTS PASSED</text>
+<rect x="790" y="247" width="290" height="18" rx="9" fill="#315769"/><rect x="790" y="247" width="290" height="18" rx="9" fill="url(#accent)"/>
+<text x="790" y="296" fill="#b6cbd5" font-family="Arial,sans-serif" font-size="16">React 4/4 · Angular 4/4</text>
+<g font-family="Arial,sans-serif">
+<rect x="72" y="410" width="500" height="104" rx="16" fill="#1d3041" stroke="#355064"/>
+<text x="104" y="452" fill="#f5f8fc" font-size="22" font-weight="700">React production build</text><text x="104" y="485" fill="#63d6b7" font-size="18" font-weight="700">✓ PASSED</text>
+<rect x="628" y="410" width="500" height="104" rx="16" fill="#1d3041" stroke="#355064"/>
+<text x="660" y="452" fill="#f5f8fc" font-size="22" font-weight="700">Angular production build</text><text x="660" y="485" fill="#63d6b7" font-size="18" font-weight="700">✓ PASSED</text>
+<rect x="72" y="538" width="500" height="104" rx="16" fill="#1d3041" stroke="#355064"/>
+<text x="104" y="580" fill="#f5f8fc" font-size="22" font-weight="700">Java · Selenium · TestNG</text><text x="104" y="613" fill="#63d6b7" font-size="18" font-weight="700">✓ MAVEN WORKFLOW PASSED</text>
+<rect x="628" y="538" width="500" height="104" rx="16" fill="#1d3041" stroke="#355064"/>
+<text x="660" y="580" fill="#f5f8fc" font-size="22" font-weight="700">Allure report generation</text><text x="660" y="613" fill="#63d6b7" font-size="18" font-weight="700">✓ PASSED IN CI</text>
+</g>
+<text x="72" y="684" fill="#8fa8b8" font-family="Arial,sans-serif" font-size="14">Evidence: workflow run 51644987944 · revision b210ce6 · 24 Dec 2026</text>
+</svg>
