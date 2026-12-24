@@ -45,7 +45,12 @@ def build_payload(requirement: str, model: str) -> dict[str, Any]:
 def extract_json(content: str) -> dict[str, Any]:
     text = content.strip()
     if text.startswith("```"):
-        text = re.sub(r"^\`\`\`(?:json)?\s*|\s*\`\`\`$", "", text, flags=re.IGNORECASE)
+        lines = text.splitlines()
+        if lines and lines[0].strip().lower() in ("```", "```json"):
+            lines = lines[1:]
+        if lines and lines[-1].strip() == "```":
+            lines = lines[:-1]
+        text = "\n".join(lines).strip()
     start, end = text.find("{"), text.rfind("}")
     if start < 0 or end <= start:
         raise ValueError("The model response did not contain a JSON object.")
