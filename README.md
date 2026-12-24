@@ -103,6 +103,19 @@ Update `src/test/resources/config.properties` for browser, base URL, headless mo
 
 Never commit passwords, tokens, customer data, or production credentials. Use only systems you own or are authorized to test.
 
+## 🤖 AI-Assisted QA Test Case Generator
+
+A review-first Python utility is available at `tools/ai-test-assistant/`. It converts a written requirement into structured positive, negative, boundary, and relevant security test ideas, including priorities, preconditions, steps, expected results, and assumptions. It supports local Ollama by default through an OpenAI-compatible API; no Python packages are required.
+
+Run from the repository root:
+
+```bash
+python tools/ai-test-assistant/generate_test_cases.py --requirement "A registered customer can log in with an email and password."
+python -m unittest discover -s tools/ai-test-assistant -p "test_*.py" -v
+```
+
+See [AI assistant setup and configuration](tools/ai-test-assistant/README.md). AI output is a draft: review all cases before execution. The utility does not execute tests or access application credentials.
+
 ## 📌 Next Improvements
 
 - Expand controlled API coverage and schema assertions
