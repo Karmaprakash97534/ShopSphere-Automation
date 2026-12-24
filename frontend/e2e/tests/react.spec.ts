@@ -22,7 +22,7 @@ test('adds products to bag and updates quantity and subtotal', async ({ page }) 
   await page.getByRole('button', { name: /add to bag/i }).first().click();
   await expect(page.getByRole('link', { name: /shopping bag with 2 items/i })).toBeVisible();
   await expect(page.getByText('Studio Headphones × 2')).toBeVisible();
-  await expect(page.getByText('₹4,998')).toBeVisible();
+  await expect(page.locator('.bag-total strong')).toHaveText('₹4,998');
 });
 
 test('keeps product cards usable on a mobile viewport', async ({ page }) => {
