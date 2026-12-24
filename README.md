@@ -89,6 +89,10 @@ Two responsive frontend portfolio demos are included separately from the Java QA
 
 Both use sample product data. Backend integration, authentication, checkout, and payments are not connected. Run each frontend independently using the instructions in its folder. These demos are suitable for frontend practice and Playwright UI test scenarios; build and browser tests should be run before presenting them as verified.
 
+### Frontend E2E Testing
+
+Playwright regression tests for both storefront demos cover initial rendering, product search, category filters, shopping-bag interactions, price display, and mobile viewport smoke checks. See [Frontend Playwright Tests](frontend/e2e/README.md). GitHub Actions runs these tests and uploads the HTML report as an artifact.
+
 ## 🔍 What this project demonstrates
 
 | QA skill | Evidence in project |
