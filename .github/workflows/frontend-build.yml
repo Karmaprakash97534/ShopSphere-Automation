@@ -1,0 +1,44 @@
+name: Frontend Build Checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "frontend/react-storefront/**"
+      - "frontend/angular-storefront/**"
+      - ".github/workflows/frontend-build.yml"
+  pull_request:
+    paths:
+      - "frontend/react-storefront/**"
+      - "frontend/angular-storefront/**"
+      - ".github/workflows/frontend-build.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: React
+            directory: frontend/react-storefront
+          - app: Angular
+            directory: frontend/angular-storefront
+    name: Build ${{ matrix.app }}
+    defaults:
+      run:
+        working-directory: ${{ matrix.directory }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: ${{ matrix.directory }}/package-lock.json
+      - name: Install dependencies
+        run: npm install
+      - name: Build production bundle
+        run: npm run build
