@@ -119,6 +119,10 @@ python tools/ai-test-assistant/analyze_playwright_failures.py --report playwrigh
 
 Use `--no-ai` to create a deterministic failure summary without contacting an AI endpoint. These tools do not execute or repair tests. Review AI suggestions and verify them with traces, logs, and reruns. See [AI assistant documentation](tools/ai-test-assistant/README.md).
 
+## 🧪 Regression Test Strategy
+
+A documented regression matrix covers login, product inventory, cart, checkout, API, change-based test selection, and release exit criteria. See [Regression Test Strategy](docs/regression-test-strategy.md). The matrix is a test-planning guide; execute and record the relevant tests before claiming coverage or release readiness.
+
 ## 📌 Next Improvements
 
 - Expand controlled API coverage and schema assertions
